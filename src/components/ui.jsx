@@ -130,7 +130,22 @@ export function StatusBadge({ state }) {
   return <Badge tone={tone}>{T.common.statuses[state]}</Badge>
 }
 
-/** Rendu Markdown minimal : ## titres, listes "- ", paragraphes. */
+/** Liens en ligne [texte](https://…) : seuls les liens http(s) sont rendus. */
+function inline(text) {
+  const parts = String(text).split(/(\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g)
+  return parts.map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/)
+    return m ? (
+      <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer">
+        {m[1]}
+      </a>
+    ) : (
+      part
+    )
+  })
+}
+
+/** Rendu Markdown minimal : ## titres, listes "- ", paragraphes, liens. */
 export function RichText({ text, className = '' }) {
   const blocks = useMemo(() => {
     const out = []
@@ -167,11 +182,11 @@ export function RichText({ text, className = '' }) {
         ) : b.t === 'ul' ? (
           <ul key={i}>
             {b.v.map((li, j) => (
-              <li key={j}>{li}</li>
+              <li key={j}>{inline(li)}</li>
             ))}
           </ul>
         ) : (
-          <p key={i}>{b.v}</p>
+          <p key={i}>{inline(b.v)}</p>
         )
       )}
     </div>
