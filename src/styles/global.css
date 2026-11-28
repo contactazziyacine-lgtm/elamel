@@ -3279,10 +3279,15 @@ input[dir='ltr'] {
   color: #a99bb8;
 }
 
+.footer-bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 24px;
+}
+
 .footer-credit {
-  margin-top: 8px !important;
-  padding-top: 12px;
-  border-top: 1px solid rgb(255 255 255 / 8%);
   color: #a99bb8;
   letter-spacing: 0.02em;
 }
