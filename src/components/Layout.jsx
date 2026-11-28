@@ -119,7 +119,6 @@ function Footer() {
           <p>
             © {year} {T.meta.siteName}. {T.footer.rights}
           </p>
-          <p className="muted-inverse">{T.common.disclaimer}</p>
           <p className="footer-credit" dir="ltr">
             Powered by <strong>Virtual Art Production</strong>
           </p>
