@@ -296,7 +296,39 @@ export default function Home() {
           <NewsletterForm />
         </div>
       </section>
+
+      {/* Spot de sensibilisation */}
+      <SpotSection />
     </>
+  )
+}
+
+function SpotSection() {
+  const T = useT()
+  const settings = useSettings()
+  if (!settings.spotVideo) return null
+  const S = T.home.spot
+  return (
+    <section className="spot" aria-labelledby="spot-title">
+      <div className="container spot-inner">
+        <div className="spot-copy">
+          <p className="eyebrow eyebrow-light">{S.eyebrow}</p>
+          <h2 id="spot-title">{S.title}</h2>
+          <p>{S.text}</p>
+        </div>
+        <div className="spot-player">
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={settings.spotPoster ? asset(settings.spotPoster) : undefined}
+            aria-label={S.label}
+          >
+            <source src={asset(settings.spotVideo)} type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
   )
 }
 

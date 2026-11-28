@@ -49,7 +49,10 @@ function orgJsonLd(lang) {
       addressLocality: 'Alger',
       addressCountry: 'DZ',
     },
-    memberOf: { '@type': 'Organization', name: 'Union for International Cancer Control (UICC)', url: 'https://www.uicc.org/' },
+    memberOf: [
+      { '@type': 'Organization', name: 'Fédération algérienne des associations de patients atteints de cancer (FAAPAC)' },
+      { '@type': 'Organization', name: 'Union for International Cancer Control (UICC)', url: 'https://www.uicc.org/' },
+    ],
     sameAs: ['https://www.facebook.com/p/Association-El-Amel-CPMC-100076056212618/'],
   }
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`

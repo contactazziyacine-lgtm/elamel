@@ -174,6 +174,12 @@ export default {
       partner: 'Become a partner',
       participate: 'Join our actions',
     },
+    spot: {
+      eyebrow: 'Awareness spot',
+      title: 'Talking about it is already taking action',
+      text: 'Watch the El Amel Association’s awareness spot and share it with those around you: information and early detection are our best allies.',
+      label: 'Play video: El Amel Association awareness spot',
+    },
     partners: { eyebrow: 'They trust us', title: 'Partners and affiliations' },
   },
   newsletter: {
@@ -233,7 +239,7 @@ export default {
     intro: 'El Amel Association for people living with cancer — Pierre and Marie Curie Centre (CPMC), Algiers.',
     presentation: {
       title: 'Who we are',
-      text: 'El Amel — “hope” — is an Algerian association supporting people living with cancer, based at the Pierre and Marie Curie Centre (CPMC) in Algiers, the national reference centre for cancer care. It is a full member of the UICC (Union for International Cancer Control).\n\nIts work focuses on three areas: awareness and prevention, screening, and improving the cancer care environment.',
+      text: 'El Amel — “hope” — is an Algerian association supporting people living with cancer, based at the Pierre and Marie Curie Centre (CPMC) in Algiers, the national reference centre for cancer care. It is a member of FAAPAC (Algerian Federation of Cancer Patients’ Associations) and a full member of the UICC (Union for International Cancer Control).\n\nIts work focuses on three areas: awareness and prevention, screening, and improving the cancer care environment.',
     },
     history: {
       title: 'Our history',

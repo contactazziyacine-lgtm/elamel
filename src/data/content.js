@@ -21,6 +21,9 @@ export const settings = {
   instagram: '',
   youtube: '',
   heroImage: '',
+  // Spot de sensibilisation affiché en bas de la page d'accueil
+  spotVideo: 'video/spot-el-amel.mp4',
+  spotPoster: 'img/spot-poster.jpg',
   donation: {
     enabled: false,
     accountHolder: '',
@@ -383,6 +386,15 @@ export const faq = [
 ]
 
 export const partners = [
+  {
+    ...pub,
+    id: 'p0',
+    name: 'FAAPAC – Fédération algérienne des associations de patients atteints de cancer',
+    kind: t('Membre de la fédération', 'عضو في الفيدرالية', 'Member of the federation'),
+    logo: 'img/partners/faapac.png',
+    url: '',
+    order: 0,
+  },
   {
     ...pub,
     id: 'p1',

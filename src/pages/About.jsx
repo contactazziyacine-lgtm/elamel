@@ -57,6 +57,9 @@ export default function About() {
             <RichText text={A.presentation.text} className="lead-prose" />
             <div className="pill-row">
               <span className="pill">
+                <BadgeCheck size={16} aria-hidden="true" /> FAAPAC
+              </span>
+              <span className="pill">
                 <BadgeCheck size={16} aria-hidden="true" /> UICC
               </span>
               <span className="pill">

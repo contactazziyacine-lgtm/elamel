@@ -1719,6 +1719,54 @@ a.partner:hover {
   box-shadow: var(--shadow-sm);
 }
 
+/* ---------- Spot vidéo ---------- */
+.spot {
+  padding-block: clamp(56px, 8vw, 104px);
+  color: #efe6f7;
+  background:
+    radial-gradient(600px 360px at 100% 0%, rgb(233 180 76 / 18%), transparent 70%),
+    radial-gradient(600px 400px at 0% 100%, rgb(217 123 163 / 22%), transparent 70%),
+    linear-gradient(135deg, #2a1340, #4b2470 60%, #5e3191);
+}
+
+.spot-inner {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .spot-inner {
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 64px;
+  }
+}
+
+.spot h2 {
+  color: #fff;
+}
+
+.spot-copy p:last-child {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.spot-player {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 60%);
+  outline: 1px solid rgb(255 255 255 / 12%);
+}
+
+.spot-player video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+}
+
 /* ---------- Formulaires ---------- */
 .form {
   display: grid;

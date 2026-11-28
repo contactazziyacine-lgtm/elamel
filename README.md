@@ -34,6 +34,7 @@ npm run deploy     # build + publication sur la branche gh-pages
 
 Aucune information n'a été inventée. Sources utilisées :
 - **Annuaire des membres de l'UICC** (fiche de l'association) : nom officiel, adresse au CPMC, téléphone, programme mobile de dépistage du cancer du sein depuis 2013, programme pilote colorectal, opération prostate, plaidoyer.
+- **Informations fournies par l'association** : adhésion à la FAAPAC (Fédération algérienne des associations de patients atteints de cancer) et spot de sensibilisation (`public/video/spot-el-amel.mp4`, compressé de 122 Mo à 9 Mo en 1080p pour le web ; modifiable dans Admin › Paramètres › Accueil).
 - **Fiches de l'OMS / du CIRC** pour les contenus de sensibilisation (sources citées sous chaque article).
 
 La page Facebook n'a pas pu être lue automatiquement (accès réservé aux utilisateurs connectés).

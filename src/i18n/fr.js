@@ -176,6 +176,12 @@ export default {
       partner: 'Devenir partenaire',
       participate: 'Participer à nos actions',
     },
+    spot: {
+      eyebrow: 'Spot de sensibilisation',
+      title: "En parler, c'est déjà agir",
+      text: "Découvrez le spot de sensibilisation de l'Association El Amel et partagez-le autour de vous : l'information et le dépistage précoce sont nos meilleurs alliés.",
+      label: "Lire la vidéo : spot de sensibilisation de l'Association El Amel",
+    },
     partners: { eyebrow: 'Ils nous font confiance', title: 'Nos partenaires et affiliations' },
   },
   newsletter: {
@@ -235,7 +241,7 @@ export default {
     intro: "Association El Amel d'aide aux personnes atteintes de cancer — Centre Pierre et Marie Curie (CPMC), Alger.",
     presentation: {
       title: 'Présentation',
-      text: "El Amel — « l'espoir » — est une association algérienne d'aide aux personnes atteintes de cancer, implantée au Centre Pierre et Marie Curie (CPMC) d'Alger, centre de référence de la lutte contre le cancer. Elle est membre à part entière de l'UICC (Union internationale contre le cancer).\n\nSon action s'articule autour de trois axes : la sensibilisation et la prévention, le dépistage, et l'amélioration de l'environnement de prise en charge du cancer.",
+      text: "El Amel — « l'espoir » — est une association algérienne d'aide aux personnes atteintes de cancer, implantée au Centre Pierre et Marie Curie (CPMC) d'Alger, centre de référence de la lutte contre le cancer. Elle est membre de la FAAPAC (Fédération algérienne des associations de patients atteints de cancer) et membre à part entière de l'UICC (Union internationale contre le cancer).\n\nSon action s'articule autour de trois axes : la sensibilisation et la prévention, le dépistage, et l'amélioration de l'environnement de prise en charge du cancer.",
     },
     history: {
       title: 'Notre histoire',
