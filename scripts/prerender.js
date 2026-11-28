@@ -41,7 +41,8 @@ function orgJsonLd(lang) {
     alternateName: ["Association El-Amel d'aide aux personnes atteintes de cancer", 'جمعية الأمل'],
     url: `${SITE_URL}/${lang}/`,
     logo: `${SITE_URL}/img/icon-512.png`,
-    telephone: '+213 44 07 87 05',
+    telephone: '+213 557 72 32 83',
+    email: 'association.elamel@yahoo.fr',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Centre Pierre et Marie Curie, Place du 1er Mai',

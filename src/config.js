@@ -22,6 +22,15 @@ export function asset(path) {
   return BASE + path.replace(/^\//, '')
 }
 
+/** Lien tel: au format international (0557 72 32 83 -> +213557723283). */
+export function telHref(phone) {
+  const digits = String(phone || '').replace(/[^\d+]/g, '')
+  if (digits.startsWith('+')) return `tel:${digits}`
+  if (digits.startsWith('00')) return `tel:+${digits.slice(2)}`
+  if (digits.startsWith('0')) return `tel:+213${digits.slice(1)}`
+  return `tel:${digits}`
+}
+
 export function isLang(l) {
   return LANGS.includes(l)
 }

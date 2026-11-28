@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { telHref } from '../config.js'
 import { MapPin, Phone, Mail, Clock, Map, ExternalLink } from 'lucide-react'
 import Seo from '../components/Seo.jsx'
 import { PageHero, ContactLine } from '../components/ui.jsx'
@@ -27,7 +28,7 @@ export default function Contact() {
             </ContactLine>
             {s.phone && (
               <ContactLine icon={Phone} label={C.phone}>
-                <a href={`tel:${s.phone.replace(/\s/g, '')}`} dir="ltr">
+                <a href={telHref(s.phone)} dir="ltr">
                   {s.phone}
                 </a>
               </ContactLine>

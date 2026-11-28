@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { telHref } from '../config.js'
 import { HeartHandshake, Users, Brain, Compass, HandHeart, Phone, CheckCircle2, ExternalLink } from 'lucide-react'
 import Seo from '../components/Seo.jsx'
 import { PageHero, SectionHead, FaqList, ResourceCard, DirArrow, Disclaimer } from '../components/ui.jsx'
@@ -27,7 +28,7 @@ export default function Support() {
             <HandHeart size={18} aria-hidden="true" /> {S.contactCta}
           </a>
           {settings.phone && (
-            <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="btn btn-light">
+            <a href={telHref(settings.phone)} className="btn btn-light">
               <Phone size={18} aria-hidden="true" /> <span dir="ltr">{settings.phone}</span>
             </a>
           )}

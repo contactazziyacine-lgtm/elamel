@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
-import { ChevronDown, Menu, X, Phone, AArrowUp, AArrowDown, Heart, Globe } from 'lucide-react'
-import { LANGS, LANG_META, asset } from '../config.js'
+import { ChevronDown, Menu, X, Phone, Mail, AArrowUp, AArrowDown, Heart, Globe } from 'lucide-react'
+import { LANGS, LANG_META, asset, telHref } from '../config.js'
 import { useLang, useT, useLocalPath, localPath } from '../i18n/index.jsx'
 import { useSettings } from '../lib/store.js'
 import { stripLang } from './Seo.jsx'
@@ -241,12 +241,17 @@ export default function Header() {
         <div className="container topbar-inner">
           <div className="topbar-left">
             {settings.phone && (
-              <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="topbar-link">
+              <a href={telHref(settings.phone)} className="topbar-link">
                 <Phone size={15} aria-hidden="true" /> <span dir="ltr">{settings.phone}</span>
               </a>
             )}
+            {settings.email && (
+              <a href={`mailto:${settings.email}`} className="topbar-link topbar-email">
+                <Mail size={15} aria-hidden="true" /> <span dir="ltr">{settings.email}</span>
+              </a>
+            )}
             {settings.facebook && (
-              <a href={settings.facebook} target="_blank" rel="noopener noreferrer" className="topbar-link">
+              <a href={settings.facebook} target="_blank" rel="noopener noreferrer" className="topbar-link topbar-fb">
                 <FacebookIcon size={15} /> <span>Facebook</span>
                 <span className="sr-only">{T.a11y.newTab}</span>
               </a>

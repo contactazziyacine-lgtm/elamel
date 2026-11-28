@@ -310,7 +310,7 @@ function Submissions({ session }) {
 }
 
 const SETTINGS_FIELDS = [
-  { name: 'phone', label: 'Téléphone', type: 'text', group: 'Coordonnées', help: 'Source actuelle : annuaire des membres UICC. À confirmer par le bureau.' },
+  { name: 'phone', label: 'Téléphone', type: 'text', group: 'Coordonnées', help: 'Format local accepté (ex. 0557 72 32 83) : le lien d’appel est converti en +213 automatiquement.' },
   { name: 'email', label: 'E-mail officiel', type: 'text', group: 'Coordonnées' },
   { name: 'address', label: 'Adresse', type: 'i18n-text', group: 'Coordonnées' },
   { name: 'hours', label: 'Horaires d’accueil', type: 'i18n-textarea', group: 'Coordonnées' },

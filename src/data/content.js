@@ -8,8 +8,8 @@ const t = (fr, ar, en) => ({ fr, ar, en })
 const pub = { status: 'published', publishAt: null }
 
 export const settings = {
-  phone: '+213 44 07 87 05',
-  email: '',
+  phone: '0557 72 32 83',
+  email: 'association.elamel@yahoo.fr',
   address: t(
     'Centre Pierre et Marie Curie (CPMC), Place du 1er Mai, 16000 Alger',
     'مركز بيار وماري كوري، ساحة أول ماي، 16000 الجزائر العاصمة',

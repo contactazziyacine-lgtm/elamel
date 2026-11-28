@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { Phone, Mail, MapPin, Heart, HandHeart, Cookie } from 'lucide-react'
-import { asset } from '../config.js'
+import { asset, telHref } from '../config.js'
 import { useLoc, useT, useLocalPath, useLang } from '../i18n/index.jsx'
 import { useSettings } from '../lib/store.js'
 import Header, { LangSwitcher } from './Header.jsx'
@@ -79,7 +79,7 @@ function Footer() {
             {settings.phone && (
               <li>
                 <Phone size={18} aria-hidden="true" />
-                <a href={`tel:${settings.phone.replace(/\s/g, '')}`} dir="ltr">
+                <a href={telHref(settings.phone)} dir="ltr">
                   {settings.phone}
                 </a>
               </li>
@@ -133,7 +133,7 @@ function MobileBar() {
   return (
     <nav className="mobile-bar" aria-label={T.nav.contact}>
       {settings.phone && (
-        <a href={`tel:${settings.phone.replace(/\s/g, '')}`}>
+        <a href={telHref(settings.phone)}>
           <Phone size={20} aria-hidden="true" />
           <span>{T.mobileBar.call}</span>
         </a>

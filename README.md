@@ -42,7 +42,8 @@ Aucune information n'a été inventée. Sources utilisées :
 La page Facebook n'a pas pu être lue automatiquement (accès réservé aux utilisateurs connectés).
 
 ### À compléter / valider par l'association
-- [ ] Confirmer le **téléphone** (+213 44 07 87 05, issu de l'annuaire UICC) et ajouter l'**e-mail** officiel et les **horaires** (Admin › Paramètres).
+- [x] Téléphone (0557 72 32 83) et e-mail (association.elamel@yahoo.fr) officiels fournis par l'association.
+- [ ] Ajouter les **horaires** d'accueil (Admin › Paramètres).
 - [ ] **Coordonnées de don** (RIB / CCP) — l'encart reste masqué tant qu'elles ne sont pas validées.
 - [ ] **Équipe**, **partenaires**, **témoignages** (avec consentement écrit), **photos/vidéos** (avec autorisations).
 - [ ] Année de création et historique détaillé.

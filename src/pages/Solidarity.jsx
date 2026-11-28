@@ -1,5 +1,6 @@
 import { Heart, HandHeart, Handshake, CheckCircle2, Landmark, ShieldCheck, Phone } from 'lucide-react'
 import { Link } from 'react-router'
+import { telHref } from '../config.js'
 import Seo from '../components/Seo.jsx'
 import { PageHero } from '../components/ui.jsx'
 import { VolunteerForm, PartnerForm } from '../components/Forms.jsx'
@@ -94,7 +95,7 @@ export default function Solidarity() {
                       {T.nav.contact}
                     </Link>
                     {settings.phone && (
-                      <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="btn btn-ghost">
+                      <a href={telHref(settings.phone)} className="btn btn-ghost">
                         <Phone size={18} aria-hidden="true" /> <span dir="ltr">{settings.phone}</span>
                       </a>
                     )}
