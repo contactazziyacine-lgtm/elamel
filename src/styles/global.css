@@ -3279,6 +3279,21 @@ input[dir='ltr'] {
   color: #a99bb8;
 }
 
+.footer-credit {
+  margin-top: 8px !important;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  color: #a99bb8;
+  letter-spacing: 0.02em;
+}
+
+.footer-credit strong {
+  color: #e6dff0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
 /* ---------- Barre mobile & cookies ---------- */
 .mobile-bar {
   position: fixed;
