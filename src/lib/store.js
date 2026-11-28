@@ -102,7 +102,7 @@ export function usePublished(name) {
   const items = useStore((s) => s.content[name]) || []
   let list = items.filter((i) => isLive(i))
   if (name === 'testimonials' || name === 'gallery') list = list.filter((i) => i.consent === true)
-  const sorter = ['faq', 'partners', 'milestones', 'team'].includes(name) ? byOrder : byDateDesc
+  const sorter = ['faq', 'partners', 'milestones', 'team', 'gallery'].includes(name) ? byOrder : byDateDesc
   return [...list].sort(sorter)
 }
 

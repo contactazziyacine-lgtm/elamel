@@ -2974,6 +2974,16 @@ input[dir='ltr'] {
   grid-column: 3;
 }
 
+.gallery-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.gallery-item .play-badge {
+  color: #c4302b;
+}
+
 /* ---------- Contact ---------- */
 .contact-grid {
   display: grid;

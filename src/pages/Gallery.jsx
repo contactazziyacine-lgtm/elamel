@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Play, X, ChevronLeft, ChevronRight } from 'lucide-react'
 import Seo from '../components/Seo.jsx'
 import { PageHero, FilterChips, EmptyState } from '../components/ui.jsx'
-import { FacebookIcon } from '../components/brand.jsx'
+import { FacebookIcon, YoutubeIcon } from '../components/brand.jsx'
 import { useLang, useLoc, useT, formatDate } from '../i18n/index.jsx'
 import { usePublished, useSettings } from '../lib/store.js'
 import { asset } from '../config.js'
@@ -135,33 +135,57 @@ export default function Gallery() {
   const all = usePublished('gallery')
   const [type, setType] = useState('all')
   const [album, setAlbum] = useState('all')
-  const albums = useMemo(() => [...new Set(all.map((g) => g.album).filter(Boolean))], [all])
-  const list = all.filter((g) => (type === 'all' || g.type === type) && (album === 'all' || g.album === album))
+  const L = useLoc()
+  // Un album peut être un texte simple ou un libellé multilingue {fr, ar, en}
+  const albumKey = (a) => (a && typeof a === 'object' ? a.fr || a.en || a.ar : a || '')
+  const albums = useMemo(() => {
+    const seen = new Map()
+    all.forEach((g) => g.album && !seen.has(albumKey(g.album)) && seen.set(albumKey(g.album), g.album))
+    return [...seen.entries()]
+  }, [all])
+  const types = new Set(all.map((g) => g.type))
+  const list = all.filter((g) => (type === 'all' || g.type === type) && (album === 'all' || albumKey(g.album) === album))
+  const youtubeBtn = settings.youtube && (
+    <a href={settings.youtube} target="_blank" rel="noopener noreferrer" className="btn btn-cta">
+      <YoutubeIcon size={18} /> {G.youtube}
+      <span className="sr-only">{T.a11y.newTab}</span>
+    </a>
+  )
 
   return (
     <>
       <Seo title={G.title} description={G.intro} />
-      <PageHero title={G.title} intro={G.intro} crumbs={[{ label: T.actions.title, to: 'actions' }, { label: G.title }]} />
+      <PageHero title={G.title} intro={G.intro} crumbs={[{ label: T.actions.title, to: 'actions' }, { label: G.title }]}>
+        {youtubeBtn && <div className="hero-actions">{youtubeBtn}</div>}
+      </PageHero>
       <section className="section">
         <div className="container">
           {all.length ? (
             <>
               <div className="toolbar">
-                <FilterChips
-                  label={T.common.category}
-                  value={type}
-                  onChange={setType}
-                  options={[
-                    { value: 'all', label: T.common.all },
-                    { value: 'photo', label: G.photos },
-                    { value: 'video', label: G.videos },
-                  ]}
-                />
+                {types.size > 1 && (
+                  <FilterChips
+                    label={T.common.category}
+                    value={type}
+                    onChange={setType}
+                    options={[
+                      { value: 'all', label: T.common.all },
+                      { value: 'photo', label: G.photos },
+                      { value: 'video', label: G.videos },
+                    ]}
+                  />
+                )}
                 {albums.length > 1 && (
-                  <FilterChips label={G.albums} value={album} onChange={setAlbum} options={[{ value: 'all', label: T.common.all }, ...albums.map((a) => ({ value: a, label: a }))]} />
+                  <FilterChips
+                    label={G.albums}
+                    value={album}
+                    onChange={setAlbum}
+                    options={[{ value: 'all', label: T.common.all }, ...albums.map(([key, a]) => ({ value: key, label: L(a) }))]}
+                  />
                 )}
               </div>
               {list.length ? <GalleryGrid items={list} /> : <EmptyState icon="Search">{T.common.noResults}</EmptyState>}
+              {youtubeBtn && <div className="gallery-more">{youtubeBtn}</div>}
             </>
           ) : (
             <EmptyState

@@ -332,6 +332,7 @@ export default {
     videos: 'Videos',
     empty: 'The gallery will feature the association’s official photos, published with the consent of the people concerned. In the meantime, follow our activities on our Facebook page.',
     facebook: 'Visit the Facebook page',
+    youtube: 'Watch all our videos on YouTube',
     albums: 'Albums',
   },
   news: {

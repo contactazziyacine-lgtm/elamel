@@ -6,7 +6,7 @@ import { useLang, useT, useLocalPath, localPath } from '../i18n/index.jsx'
 import { useSettings } from '../lib/store.js'
 import { stripLang } from './Seo.jsx'
 import { navTree } from './nav.js'
-import { FacebookIcon } from './brand.jsx'
+import { FacebookIcon, YoutubeIcon } from './brand.jsx'
 
 const SIZES = [1, 1.125, 1.25]
 
@@ -253,6 +253,12 @@ export default function Header() {
             {settings.facebook && (
               <a href={settings.facebook} target="_blank" rel="noopener noreferrer" className="topbar-link topbar-fb">
                 <FacebookIcon size={15} /> <span>Facebook</span>
+                <span className="sr-only">{T.a11y.newTab}</span>
+              </a>
+            )}
+            {settings.youtube && (
+              <a href={settings.youtube} target="_blank" rel="noopener noreferrer" className="topbar-link topbar-fb">
+                <YoutubeIcon size={15} /> <span>YouTube</span>
                 <span className="sr-only">{T.a11y.newTab}</span>
               </a>
             )}

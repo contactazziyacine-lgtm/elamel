@@ -334,6 +334,7 @@ export default {
     videos: 'Vidéos',
     empty: "La galerie sera alimentée avec les photos officielles de l'association, publiées avec l'accord des personnes concernées. En attendant, retrouvez nos activités sur notre page Facebook.",
     facebook: 'Voir la page Facebook',
+    youtube: 'Voir toutes nos vidéos sur YouTube',
     albums: 'Albums',
   },
   news: {

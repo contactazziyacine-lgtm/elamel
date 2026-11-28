@@ -19,7 +19,7 @@ export const settings = {
   mapQuery: 'Centre Pierre et Marie Curie, Place du 1er Mai, Alger',
   facebook: 'https://www.facebook.com/p/Association-El-Amel-CPMC-100076056212618/',
   instagram: '',
-  youtube: '',
+  youtube: 'https://www.youtube.com/@elamelcpmc',
   heroImage: '',
   // Bannière d'accueil : photos en fondu (portrait 4:5) + médaillon de l'équipe
   heroSlides: ['img/hero/accolade.jpg', 'img/hero/portrait-foulard.jpg', 'img/hero/portrait-jardin.jpg', 'img/hero/sourire-plage.jpg'],
@@ -472,7 +472,126 @@ export const milestones = [
 // Collections volontairement vides : à compléter depuis l'administration avec des informations confirmées.
 export const team = []
 export const testimonials = []
-export const gallery = []
+// Albums de la galerie (libellés multilingues)
+const ALBUMS = {
+  awareness: t('Sensibilisation', 'توعية', 'Awareness'),
+  events: t('Événements', 'فعاليات', 'Events'),
+  shows: t('Émissions et témoignages', 'حصص وشهادات', 'Shows and testimonies'),
+}
+
+// Vidéos de la chaîne YouTube officielle (https://www.youtube.com/@elamelcpmc)
+export const gallery = [
+  {
+    ...pub,
+    id: 'yt1',
+    type: 'video',
+    src: 'https://www.youtube.com/watch?v=hOaWQ5v8UhU',
+    thumb: 'img/videos/hOaWQ5v8UhU.jpg',
+    album: ALBUMS.awareness,
+    caption: t("Tous pour elles — l'Association El Amel", 'كلنا من أجلهن — جمعية الأمل', 'All for them — the El Amel Association'),
+    consent: true,
+    order: 1,
+  },
+  {
+    ...pub,
+    id: 'yt2',
+    type: 'video',
+    src: 'https://www.youtube.com/watch?v=fZdn5W4rlm0',
+    thumb: 'img/videos/fZdn5W4rlm0.jpg',
+    album: ALBUMS.events,
+    caption: t("SICAN 2024 — 7e Salon d'information sur le cancer", 'سيكان 2024 — الصالون السابع للإعلام حول السرطان', 'SICAN 2024 – 7th Cancer Information Fair'),
+    consent: true,
+    order: 2,
+  },
+  {
+    ...pub,
+    id: 'yt3',
+    type: 'video',
+    src: 'https://www.youtube.com/watch?v=ICTZ2z_hMPc',
+    thumb: 'img/videos/ICTZ2z_hMPc.jpg',
+    album: ALBUMS.events,
+    caption: t("SICAN 2023 en chiffres — 6e Salon d'information sur le cancer", 'سيكان 2023 بالأرقام — الصالون السادس للإعلام حول السرطان', 'SICAN 2023 in figures – 6th Cancer Information Fair'),
+    consent: true,
+    order: 3,
+  },
+  {
+    ...pub,
+    id: 'yt4',
+    type: 'video',
+    src: 'https://www.youtube.com/watch?v=QI5zw8B7xwk',
+    thumb: 'img/videos/QI5zw8B7xwk.jpg',
+    album: ALBUMS.events,
+    caption: t('7e édition de la course féminine contre le cancer du sein', 'الطبعة السابعة للسباق النسوي ضد سرطان الثدي', "7th women's race against breast cancer"),
+    consent: true,
+    order: 4,
+  },
+  {
+    ...pub,
+    id: 'yt5',
+    type: 'video',
+    src: 'https://www.youtube.com/watch?v=iwoxPQZT46M',
+    thumb: 'img/videos/iwoxPQZT46M.jpg',
+    album: ALBUMS.awareness,
+    caption: t('Le dépistage précoce sauve des vies… faites-vous dépister', 'الفحص المبكر ينقذ الحياة… افحصي الآن', 'Early screening saves lives… get checked now'),
+    consent: true,
+    order: 5,
+  },
+  {
+    ...pub,
+    id: 'yt6',
+    type: 'video',
+    src: 'https://www.youtube.com/watch?v=vH8_3Fa6pes',
+    thumb: 'img/videos/vH8_3Fa6pes.jpg',
+    album: ALBUMS.awareness,
+    caption: t('La photo la plus importante : la mammographie', 'الصورة مهمة في حياتك، لكن صورة الماموغرافيا أهم', 'The most important picture: your mammogram'),
+    consent: true,
+    order: 6,
+  },
+  {
+    ...pub,
+    id: 'yt7',
+    type: 'video',
+    src: 'https://www.youtube.com/watch?v=HjstkS1cTkk',
+    thumb: 'img/videos/HjstkS1cTkk.jpg',
+    album: ALBUMS.awareness,
+    caption: t('Tous contre le cancer du sein', 'كلنا ضد سرطان الثدي', 'All against breast cancer'),
+    consent: true,
+    order: 7,
+  },
+  {
+    ...pub,
+    id: 'yt8',
+    type: 'video',
+    src: 'https://www.youtube.com/watch?v=IWUePJAd96o',
+    thumb: 'img/videos/IWUePJAd96o.jpg',
+    album: ALBUMS.shows,
+    caption: t('« Mon histoire avec le cancer du sein » : combat, douleur et espoir', '#حكايتي_مع_سرطان_الثدي: كفاح… ألم… وأمل', '“My story with breast cancer”: struggle, pain and hope'),
+    consent: true,
+    order: 8,
+  },
+  {
+    ...pub,
+    id: 'yt9',
+    type: 'video',
+    src: 'https://www.youtube.com/watch?v=wZ0hin4PGug',
+    thumb: 'img/videos/wZ0hin4PGug.jpg',
+    album: ALBUMS.shows,
+    caption: t('Le cancer du sein héréditaire', 'سرطان الثدي الوراثي', 'Hereditary breast cancer'),
+    consent: true,
+    order: 9,
+  },
+  {
+    ...pub,
+    id: 'yt10',
+    type: 'video',
+    src: 'https://www.youtube.com/watch?v=WOPD0IPmTTg',
+    thumb: 'img/videos/WOPD0IPmTTg.jpg',
+    album: ALBUMS.shows,
+    caption: t('Questions sur le cancer du sein — épisode 12', 'تساؤلات حول سرطان الثدي — الحلقة 12', 'Questions about breast cancer — episode 12'),
+    consent: true,
+    order: 10,
+  },
+]
 
 export { resources, externalLinks }
 

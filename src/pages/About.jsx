@@ -18,7 +18,7 @@ export default function About() {
   const milestones = usePublished('milestones')
   const team = usePublished('team')
   const partners = usePublished('partners')
-  const gallery = usePublished('gallery').filter((g) => g.album === 'institution').slice(0, 6)
+  const gallery = usePublished('gallery').filter((g) => (g.album?.fr ?? g.album) === 'institution').slice(0, 6)
 
   return (
     <>
