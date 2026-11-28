@@ -23,7 +23,7 @@ export const settings = {
   heroImage: '',
   // Spot de sensibilisation affiché en bas de la page d'accueil
   spotVideo: 'video/spot-el-amel.mp4',
-  spotPoster: 'img/spot-poster.jpg',
+  spotPoster: 'img/spot-miniature.jpg',
   donation: {
     enabled: false,
     accountHolder: '',
