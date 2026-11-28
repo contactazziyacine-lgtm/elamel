@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { HeartHandshake, Users, BookOpen, HandHeart, Heart, Compass, Megaphone, ShieldCheck, Info, Handshake, Sparkles, MessageCircle, Quote, ExternalLink } from 'lucide-react'
 import Seo from '../components/Seo.jsx'
@@ -16,6 +17,73 @@ const HELP_LINKS = {
   give: 'solidarite',
 }
 const MISSION_ICONS = [HandHeart, HeartHandshake, Megaphone, ShieldCheck, Users, Info, Compass, Sparkles]
+
+function HeroCollage({ settings }) {
+  const T = useT()
+  const slides = [settings.heroImage, ...(settings.heroSlides || [])].filter(Boolean)
+  const [index, setIndex] = useState(0)
+
+  useEffect(() => {
+    if (slides.length < 2) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), 6000)
+    return () => clearInterval(id)
+  }, [slides.length])
+
+  if (!slides.length) {
+    return (
+      <div className="hero-emblem" aria-hidden="true">
+        <span className="ring ring-1" />
+        <span className="ring ring-2" />
+        <span className="ring ring-3" />
+        <img src={asset('img/logo.png')} alt="" width="200" height="300" />
+      </div>
+    )
+  }
+
+  return (
+    <div className="hero-collage">
+      <span className="hero-ring" aria-hidden="true" />
+      <div className="hero-slides" aria-hidden="true">
+        {slides.map((src, i) => (
+          <img
+            key={src}
+            src={asset(src)}
+            alt=""
+            className={i === index ? 'active' : ''}
+            width="640"
+            height="800"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchPriority={i === 0 ? 'high' : undefined}
+            decoding="async"
+          />
+        ))}
+      </div>
+      {settings.heroInset && (
+        <div className="hero-inset" aria-hidden="true">
+          <img src={asset(settings.heroInset)} alt="" width="240" height="240" loading="lazy" />
+        </div>
+      )}
+      <div className="hero-badge" aria-hidden="true">
+        <img src={asset('img/logo.png')} alt="" width="40" height="60" />
+      </div>
+      {slides.length > 1 && (
+        <div className="hero-dots">
+          {slides.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              className={i === index ? 'active' : ''}
+              aria-label={`${T.common.gallery} ${i + 1} / ${slides.length}`}
+              aria-current={i === index ? 'true' : undefined}
+              onClick={() => setIndex(i)}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 function Hero() {
   const T = useT()
@@ -41,17 +109,8 @@ function Hero() {
             </Link>
           </div>
         </div>
-        <div className="hero-visual" aria-hidden={settings.heroImage ? undefined : 'true'}>
-          {settings.heroImage ? (
-            <img src={asset(settings.heroImage)} alt="" className="hero-photo" fetchPriority="high" />
-          ) : (
-            <div className="hero-emblem">
-              <span className="ring ring-1" />
-              <span className="ring ring-2" />
-              <span className="ring ring-3" />
-              <img src={asset('img/logo.png')} alt="" width="200" height="300" />
-            </div>
-          )}
+        <div className="hero-visual">
+          <HeroCollage settings={settings} />
         </div>
       </div>
       <div className="container">
