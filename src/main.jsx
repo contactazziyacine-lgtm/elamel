@@ -15,5 +15,5 @@ const app = (
 )
 
 // Les pages publiques sont pré-rendues (SEO) : on hydrate. L'admin et la page 404 démarrent à vide.
-if (container.hasChildNodes()) hydrateRoot(container, app)
+if (container.firstElementChild) hydrateRoot(container, app)
 else createRoot(container).render(app)
