@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /elamel/admin/
+
+Sitemap: https://contactazziyacine-lgtm.github.io/elamel/sitemap.xml
