@@ -45,7 +45,7 @@ export const news = [
     date: '2026-11-28',
     author: 'Association El Amel CPMC',
     cover: { tone: 'violet', icon: 'Globe' },
-    image: '',
+    image: 'img/spot-miniature.jpg',
     title: t(
       "L'Association El Amel CPMC lance son site web",
       'جمعية الأمل تطلق موقعها الإلكتروني',
@@ -71,7 +71,7 @@ export const news = [
     date: '2026-10-01',
     author: 'Association El Amel CPMC',
     cover: { tone: 'rose', icon: 'Ribbon' },
-    image: '',
+    image: 'img/videos/QI5zw8B7xwk.jpg',
     medicalReview: 'pending',
     title: t(
       'Octobre rose : le dépistage précoce du cancer du sein, un geste qui sauve',
@@ -98,7 +98,7 @@ export const news = [
     date: '2026-11-03',
     author: 'Association El Amel CPMC',
     cover: { tone: 'blue', icon: 'User' },
-    image: '',
+    image: 'img/news/sican-2023.jpg',
     medicalReview: 'pending',
     title: t(
       'Novembre : parlons santé masculine et cancer de la prostate',
@@ -152,7 +152,7 @@ export const news = [
     date: '2026-02-04',
     author: 'Association El Amel CPMC',
     cover: { tone: 'amber', icon: 'Globe' },
-    image: '',
+    image: 'img/news/sican-2024.jpg',
     title: t(
       '4 février : Journée mondiale contre le cancer',
       '4 فيفري: اليوم العالمي لمكافحة السرطان',
