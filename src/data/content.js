@@ -400,7 +400,7 @@ export const partners = [
     id: 'p1',
     name: 'UICC – Union for International Cancer Control',
     kind: t('Membre à part entière', 'عضو كامل العضوية', 'Full member'),
-    logo: '',
+    logo: 'img/partners/uicc.png',
     url: 'https://www.uicc.org/',
     order: 1,
   },

@@ -1682,8 +1682,9 @@ a.partner:hover {
 
 .partner-logo img {
   max-height: 64px;
+  max-width: min(200px, 100%);
   width: auto;
-  filter: grayscale(0.2);
+  object-fit: contain;
 }
 
 .partner-name {
