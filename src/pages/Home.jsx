@@ -59,11 +59,6 @@ function HeroCollage({ settings }) {
           />
         ))}
       </div>
-      {settings.heroInset && (
-        <div className="hero-inset" aria-hidden="true">
-          <img src={asset(settings.heroInset)} alt="" width="240" height="240" loading="lazy" />
-        </div>
-      )}
       <div className="hero-badge" aria-hidden="true">
         <img src={asset('img/logo.png')} alt="" width="40" height="60" />
       </div>

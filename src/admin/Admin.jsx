@@ -319,7 +319,6 @@ const SETTINGS_FIELDS = [
   { name: 'instagram', label: 'Instagram', type: 'url', group: 'Réseaux sociaux' },
   { name: 'youtube', label: 'YouTube', type: 'url', group: 'Réseaux sociaux' },
   { name: 'heroImage', label: 'Photo prioritaire de la bannière', type: 'image', group: 'Accueil', help: 'Facultatif : affichée en premier dans la bannière (format portrait 4:5, photo authentique et autorisée).' },
-  { name: 'heroInset', label: 'Médaillon rond de la bannière', type: 'image', group: 'Accueil', help: 'Ex. photo de l’équipe. Aucune patiente ni donnée médicale identifiable.' },
   { name: 'spotVideo', label: 'Spot vidéo (fichier MP4)', type: 'text', group: 'Accueil', help: 'Chemin d’un fichier placé dans public/ (ex. video/spot-el-amel.mp4) ou URL. Laisser vide pour masquer la section.' },
   { name: 'spotPoster', label: 'Image d’aperçu du spot', type: 'image', group: 'Accueil' },
   { name: 'donation.enabled', label: 'Afficher les coordonnées de don', type: 'checkbox', group: 'Dons', help: 'Uniquement après validation officielle par le bureau.' },

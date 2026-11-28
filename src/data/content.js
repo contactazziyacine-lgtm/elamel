@@ -21,9 +21,8 @@ export const settings = {
   instagram: '',
   youtube: 'https://www.youtube.com/@elamelcpmc',
   heroImage: '',
-  // Bannière d'accueil : photos en fondu (portrait 4:5) + médaillon de l'équipe
+  // Bannière d'accueil : photos en fondu (portrait 4:5) + logo en badge
   heroSlides: ['img/hero/accolade.jpg', 'img/hero/portrait-foulard.jpg', 'img/hero/portrait-jardin.jpg', 'img/hero/sourire-plage.jpg'],
-  heroInset: 'img/hero/equipe-medicale.jpg',
   // Spot de sensibilisation affiché en bas de la page d'accueil
   spotVideo: 'video/spot-el-amel.mp4',
   spotPoster: 'img/spot-miniature.jpg',
