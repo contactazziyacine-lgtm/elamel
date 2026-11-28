@@ -394,7 +394,7 @@ export const partners = [
     name: 'FAAPAC – Fédération algérienne des associations de patients atteints de cancer',
     kind: t('Membre de la fédération', 'عضو في الفيدرالية', 'Member of the federation'),
     logo: 'img/partners/faapac.png',
-    url: '',
+    url: 'https://www.faapac.com/en',
     order: 0,
   },
   {

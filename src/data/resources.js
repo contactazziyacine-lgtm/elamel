@@ -23,6 +23,7 @@ export const resources = [
     category: 'understanding',
     date: '2026-11-20',
     cover: { tone: 'violet', icon: 'BookOpen' },
+    image: 'img/videos/WOPD0IPmTTg.jpg',
     featured: true,
     title: t('Comprendre le cancer', 'فهم السرطان', 'Understanding cancer'),
     excerpt: t(
@@ -44,6 +45,7 @@ export const resources = [
     category: 'prevention',
     date: '2026-11-20',
     cover: { tone: 'teal', icon: 'ShieldCheck' },
+    image: 'img/resources/prevention.jpg',
     featured: true,
     title: t('Prévention : réduire les facteurs de risque', 'الوقاية: الحدّ من عوامل الخطر', 'Prevention: reducing risk factors'),
     excerpt: t(
@@ -65,6 +67,7 @@ export const resources = [
     category: 'screening',
     date: '2026-11-20',
     cover: { tone: 'blue', icon: 'Search' },
+    image: 'img/resources/depistage.jpg',
     featured: true,
     title: t('Le dépistage précoce', 'الكشف المبكر', 'Early detection and screening'),
     excerpt: t(
@@ -86,6 +89,7 @@ export const resources = [
     category: 'breast',
     date: '2026-11-20',
     cover: { tone: 'rose', icon: 'Ribbon' },
+    image: 'img/resources/cancer-du-sein.jpg',
     featured: true,
     title: t('Le cancer du sein', 'سرطان الثدي', 'Breast cancer'),
     excerpt: t(
