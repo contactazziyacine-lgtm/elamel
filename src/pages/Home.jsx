@@ -286,6 +286,9 @@ export default function Home() {
         </section>
       )}
 
+      {/* Spot de sensibilisation */}
+      <SpotSection />
+
       {/* Newsletter */}
       <section className="section section-tint" aria-labelledby="nl-title">
         <div className="container newsletter-block">
@@ -296,9 +299,6 @@ export default function Home() {
           <NewsletterForm />
         </div>
       </section>
-
-      {/* Spot de sensibilisation */}
-      <SpotSection />
     </>
   )
 }
