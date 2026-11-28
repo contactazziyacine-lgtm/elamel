@@ -3,7 +3,8 @@
 Site trilingue (🇫🇷 `/fr` · 🇩🇿 `/ar` · 🇬🇧 `/en`) de l'**Association El Amel d'aide aux personnes atteintes de cancer**, Centre Pierre et Marie Curie (CPMC), Alger.
 
 - **Stack** : React 19 + Vite 8 + React Router 7, pré-rendu statique (SSG) pour le SEO, aucune dépendance serveur obligatoire.
-- **Hébergement** : GitHub Pages → https://contactazziyacine-lgtm.github.io/elamel/
+- **Site officiel** : https://elamelcpmc.com — hébergé sur le VPS de la FAAPAC (nginx), dans un espace séparé.
+- **Miroir** : GitHub Pages → https://contactazziyacine-lgtm.github.io/elamel/ (pages déclarant elamelcpmc.com comme adresse canonique).
 - **Administration** : `/admin` (CMS en mode démonstration, voir plus bas).
 
 ## Démarrer
@@ -13,7 +14,8 @@ npm install
 npm run dev        # http://localhost:5173/elamel/
 npm run build      # build + pré-rendu des 102 pages, sitemap.xml, robots.txt
 npm run preview    # tester le build
-npm run deploy     # build + publication sur la branche gh-pages
+npm run deploy     # build + publication sur elamelcpmc.com (VPS FAAPAC)
+npm run deploy:github  # miroir GitHub Pages
 ```
 
 > ⚠️ Le dossier `Documents` est synchronisé par iCloud Drive, ce qui rend `npm` et `vite` extrêmement lents. Il est conseillé de cloner le dépôt dans un dossier non synchronisé (ex. `~/dev/elamel`).
@@ -80,6 +82,20 @@ scripts/prerender.js   génération HTML statique, sitemap, robots, 404, admin
 supabase/schema.sql    backend optionnel (RLS)
 ```
 
-## Domaine personnalisé
+## Hébergement sur le VPS de la FAAPAC
+
+| Élément | Valeur |
+|---|---|
+| Serveur | `41.223.236.84` (hôte SSH `faapac-vps`), Ubuntu 24.04, nginx |
+| Fichiers du site | `/var/www/elamel-cpmc` (séparé de `/var/www/faapac-site`) |
+| Configuration nginx | `/etc/nginx/sites-available/elamel-cpmc` (modèle : `deploy/nginx-elamel-cpmc.conf`) |
+| HTTPS | Let's Encrypt (certbot), renouvellement automatique |
+| DNS (Cloudflare) | `A @ → 41.223.236.84` et `A www → 41.223.236.84`, mode « DNS only » |
+
+`npm run deploy` recompile le site et synchronise uniquement `/var/www/elamel-cpmc` : les autres sites du serveur ne sont jamais modifiés.
+
+Pour activer plus tard le proxy Cloudflare (nuage orange), régler d'abord *SSL/TLS → Full (strict)* dans Cloudflare.
+
+## Autre domaine
 
 Pour un domaine dédié (ex. `elamel-cpmc.dz`) : `BASE_PATH=/` et `VITE_SITE_URL=https://elamel-cpmc.dz`, puis ajouter un fichier `public/CNAME`. Le `robots.txt` n'est pris en compte par les moteurs qu'à la racine d'un domaine.
