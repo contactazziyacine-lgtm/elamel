@@ -5,11 +5,11 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import App, { LEGAL_SLUGS } from './App.jsx'
 import { HeadContext } from './components/Seo.jsx'
-import { BASENAME, LANGS, SITE_URL } from './config.js'
+import { BASE, BASENAME, LANGS, SITE_URL } from './config.js'
 import { seed } from './data/content.js'
 import { isLive } from './lib/store.js'
 
-export { LANGS, SITE_URL }
+export { LANGS, SITE_URL, BASE }
 
 export function render(path) {
   const head = {}

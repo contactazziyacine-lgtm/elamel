@@ -9,7 +9,7 @@ export const LANG_META = {
 }
 
 // URL publique du site (sans slash final) — utilisée pour canonical, hreflang, sitemap, Open Graph.
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://contactazziyacine-lgtm.github.io/elamel').replace(/\/$/, '')
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://elamelcpmc.com').replace(/\/$/, '')
 
 // Base de déploiement (ex. "/elamel/") injectée par Vite
 export const BASE = import.meta.env.BASE_URL || '/'

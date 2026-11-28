@@ -8,7 +8,8 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
     "lint": "oxlint",
-    "deploy": "npm run build && gh-pages -d dist --dotfiles -m \"Déploiement du site\""
+    "deploy": "bash scripts/deploy-vps.sh",
+    "deploy:github": "BASE_PATH=/elamel/ npm run build && gh-pages -d dist --dotfiles -m \"Miroir GitHub Pages\""
   },
   "dependencies": {
     "lucide-react": "^1.83.0",

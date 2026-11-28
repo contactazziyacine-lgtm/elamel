@@ -8,11 +8,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const ssrDir = path.join(root, 'dist-ssr')
 const entry = fs.readdirSync(ssrDir).find((f) => /^entry-server\.(m?js)$/.test(f))
-const { render, getPagePaths, LANGS, SITE_URL } = await import(pathToFileURL(path.join(ssrDir, entry)).href)
+const { render, getPagePaths, LANGS, SITE_URL, BASE } = await import(pathToFileURL(path.join(ssrDir, entry)).href)
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-const base = new URL(SITE_URL + '/').pathname // ex. /elamel/
+const base = BASE // base de déploiement (ex. "/" ou "/elamel/")
 
 function headTags(h, extra = '') {
   return [
